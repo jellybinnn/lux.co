@@ -1,0 +1,150 @@
+* {
+  border-radius: 0px !important;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: #000000;
+  color: #FFFFFF;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: none;
+}
+
+body {
+  background-color: #000000;
+  color: #FFFFFF;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+/* Monochrome & Crimson Palette */
+.bg-matte { background-color: #000000 !important; }
+.bg-obsidian { background-color: #0A0A0A !important; }
+.bg-charcoal { background-color: #141414 !important; }
+.bg-crisp { background-color: #FFFFFF !important; }
+.bg-crimson { background-color: #8B0000 !important; }
+.bg-crimsonDark { background-color: #5C0000 !important; }
+
+.text-crisp { color: #FFFFFF !important; }
+.text-silver { color: #A3A3A3 !important; }
+.text-matte { color: #000000 !important; }
+.text-crimson { color: #8B0000 !important; }
+
+.border-hairline { border-color: #262626 !important; }
+.border-crisp { border-color: #FFFFFF !important; }
+.border-crimson { border-color: #8B0000 !important; }
+.border-crimsonDark { border-color: #5C0000 !important; }
+
+.placeholder-silver::placeholder { color: #A3A3A3 !important; }
+
+/* Standard Hover / Focus / Active States */
+.hover\:bg-crisp:hover { background-color: #FFFFFF !important; }
+.hover\:bg-matte:hover { background-color: #000000 !important; }
+.hover\:bg-crimson:hover { background-color: #8B0000 !important; }
+.hover\:bg-crimsonDark:hover { background-color: #5C0000 !important; }
+.hover\:text-matte:hover { color: #000000 !important; }
+.hover\:text-crisp:hover { color: #FFFFFF !important; }
+.hover\:text-crimson:hover { color: #8B0000 !important; }
+.hover\:border-crisp:hover { border-color: #FFFFFF !important; }
+.hover\:border-crimson:hover { border-color: #8B0000 !important; }
+.hover\:border-crimsonDark:hover { border-color: #5C0000 !important; }
+
+.focus\:border-crisp:focus { border-color: #FFFFFF !important; }
+.focus\:border-crimson:focus { border-color: #8B0000 !important; }
+
+.active\:bg-crisp:active { background-color: #FFFFFF !important; }
+.active\:bg-obsidian:active { background-color: #0A0A0A !important; }
+.active\:bg-crimsonDark:active { background-color: #5C0000 !important; }
+.active\:text-matte:active { color: #000000 !important; }
+.active\:text-crisp:active { color: #FFFFFF !important; }
+.active\:border-crisp:active { border-color: #FFFFFF !important; }
+.active\:border-crimson:active { border-color: #8B0000 !important; }
+
+/* Interactive Controls */
+button,
+a[href^="#"],
+select {
+  cursor: pointer;
+  transition:
+    background-color 0.16s ease,
+    color 0.16s ease,
+    border-color 0.16s ease,
+    outline-color 0.16s ease;
+}
+
+button:not(:disabled):focus-visible,
+a[href^="#"]:focus-visible,
+select:focus-visible {
+  outline: 1px solid #8B0000;
+  outline-offset: 2px;
+}
+
+/* Safe Areas & Touch Ergonomics */
+.safe-top {
+  padding-top: max(0.625rem, env(safe-area-inset-top));
+}
+
+.safe-bottom {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+.touch-target {
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Bag Card Hover / Tap Toggle */
+.product-card {
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+.product-card:hover {
+  border-color: #8B0000 !important;
+}
+.product-card .img-primary,
+.product-card .img-secondary {
+  transition: opacity 0.22s ease;
+}
+@media (hover: hover) {
+  .product-card:hover .img-primary {
+    opacity: 0;
+  }
+  .product-card:hover .img-secondary {
+    opacity: 1;
+  }
+}
+.product-card.is-tapped .img-primary {
+  opacity: 0;
+}
+.product-card.is-tapped .img-secondary {
+  opacity: 1;
+}
+
+.drawer-backdrop {
+  background-color: rgba(0, 0, 0, 0.88);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #000000;
+}
+::-webkit-scrollbar-thumb {
+  background: #8B0000;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #FFFFFF;
+}

@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black" />
+  <meta name="apple-mobile-web-app-title" content="lux.co®" />
+  <meta name="format-detection" content="telephone=no" />
+  <title>lux.co®</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="bg-matte text-crisp antialiased selection:bg-crimson selection:text-crisp">
+
+  <main class="pb-16 md:pb-0">
+
+    <!-- Top Notice Strip -->
+    <div class="w-full bg-crimson border-b border-crimsonDark text-crisp text-[10px] sm:text-[11px] tracking-[0.2em] uppercase py-2.5 px-4 text-center safe-top">
+      CURRENT STOCK &bull; 10 BAG STYLES LISTED &bull; SELECT COLORWAY IN DETAILS
+    </div>
+
+    <!-- Full-Width Top Editorial Section -->
+    <section class="w-full border-b border-crimson bg-matte">
+      <div class="max-w-[1440px] mx-auto px-4 py-10 sm:p-12 lg:p-16 flex flex-col justify-between">
+        <div class="flex items-center justify-between gap-4 pb-6 border-b border-hairline">
+          <div class="flex items-center gap-3.5">
+            <div id="hero-emblem"></div>
+            <div>
+              <div class="text-base sm:text-lg font-semibold tracking-[0.16em] lowercase text-crisp">lux.co<sup class="text-[10px] text-crimson ml-0.5">&reg;</sup></div>
+              <div class="text-[10px] tracking-[0.2em] uppercase text-silver">BAG LINEUP</div>
+            </div>
+          </div>
+          <span class="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-crimson font-medium border border-crimson px-2.5 py-1">
+            10 LISTINGS
+          </span>
+        </div>
+
+        <div class="py-10 sm:py-14 space-y-4">
+          <h1 class="text-3xl sm:text-5xl xl:text-6xl font-light tracking-[-0.03em] uppercase leading-[1.06] text-crisp">
+            SADDLES, TOTES,<br />
+            <span class="text-crimson font-normal">SLINGS &amp; HOBOS.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-silver font-light leading-relaxed max-w-2xl">
+          Structured saddles, open totes, slings, and mini bags from our current page stock, offered in multiple colorways.          </p>
+        </div>
+
+        <div class="pt-6 border-t border-hairline flex flex-wrap items-center gap-3">
+          <a
+            href="#catalog"
+            class="inline-flex items-center justify-center bg-crimson text-crisp border border-crimson hover:bg-crimsonDark hover:border-crimsonDark text-xs font-medium tracking-[0.2em] uppercase px-6 min-h-[46px]"
+          >
+            BROWSE ALL 10 BAGS
+          </a>
+          <button
+            type="button"
+            onclick="openCart()"
+            class="inline-flex items-center justify-center bg-obsidian text-crisp border border-hairline hover:border-crimson text-xs font-medium tracking-[0.2em] uppercase px-6 min-h-[46px]"
+          >
+            CART (<span id="hero-cart-count">0</span>)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalog" class="w-full py-12 sm:py-16 border-b border-crimson">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8">
+
+        <!-- Search & Category Quick Jump Panel -->
+        <div class="border border-hairline bg-obsidian p-5 sm:p-6 mb-10 space-y-5">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="text-[11px] tracking-[0.2em] uppercase text-crimson font-medium shrink-0">SEARCH &amp; QUICK JUMP</div>
+            <div class="flex gap-2 w-full md:max-w-xl">
+              <input
+                id="search-input"
+                type="search"
+                enterkeyhint="search"
+                oninput="handleSearch(this.value)"
+                placeholder="SEARCH BY NAME OR COLOR (E.G. BURGUNDY, TAN)..."
+                class="w-full bg-matte border border-hairline focus:border-crisp text-crisp placeholder-silver text-sm sm:text-xs tracking-[0.1em] uppercase px-3.5 min-h-[42px] outline-none"
+              />
+              <button
+                type="button"
+                onclick="clearSearch()"
+                class="border border-hairline hover:border-crisp text-silver hover:text-crisp text-[11px] tracking-[0.16em] uppercase px-3.5 min-h-[42px] shrink-0"
+              >
+                CLEAR
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-t border-hairline">
+            <button
+              type="button"
+              onclick="filterCategory('SADDLES & SLINGS')"
+              class="p-4 text-left border-r border-b border-hairline hover:bg-matte"
+            >
+              <div class="text-[10px] tracking-[0.18em] uppercase text-crimson">CATEGORY 01</div>
+              <div class="text-xs font-medium tracking-[0.14em] uppercase text-crisp mt-1">SADDLES &amp; SLINGS (3)</div>
+            </button>
+            <button
+              type="button"
+              onclick="filterCategory('TOTES')"
+              class="p-4 text-left border-r border-b border-hairline hover:bg-matte"
+            >
+              <div class="text-[10px] tracking-[0.18em] uppercase text-crimson">CATEGORY 02</div>
+              <div class="text-xs font-medium tracking-[0.14em] uppercase text-crisp mt-1">TOTES (2)</div>
+            </button>
+            <button
+              type="button"
+              onclick="filterCategory('SHOULDER & MINI')"
+              class="p-4 text-left border-r border-b border-hairline hover:bg-matte"
+            >
+              <div class="text-[10px] tracking-[0.18em] uppercase text-crimson">CATEGORY 03</div>
+              <div class="text-xs font-medium tracking-[0.14em] uppercase text-crisp mt-1">SHOULDER &amp; MINI (3)</div>
+            </button>
+            <button
+              type="button"
+              onclick="filterCategory('HOBOS & CROSSBODY')"
+              class="p-4 text-left border-r border-b border-hairline hover:bg-matte"
+            >
+              <div class="text-[10px] tracking-[0.18em] uppercase text-crimson">CATEGORY 04</div>
+              <div class="text-xs font-medium tracking-[0.14em] uppercase text-crisp mt-1">HOBOS &amp; CROSSBODY (2)</div>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-hairline">
+          <div>
+            <p class="text-[11px] tracking-[0.2em] uppercase text-crimson font-medium mb-1.5">PAGE INVENTORY</p>
+            <h2 id="catalog-heading" class="text-2xl sm:text-4xl font-light tracking-[-0.02em] uppercase text-crisp">
+              ALL BAGS
+            </h2>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5">
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0" role="group" aria-label="Category Filters">
+              <button
+                type="button"
+                data-filter="ALL"
+                onclick="filterCategory('ALL')"
+                class="filter-btn shrink-0 bg-crimson text-crisp border border-crimson text-[11px] tracking-[0.16em] uppercase px-3.5 min-h-[42px] font-medium"
+              >
+                ALL (10)
+              </button>
+              <button
+                type="button"
+                data-filter="SADDLES & SLINGS"
+                onclick="filterCategory('SADDLES & SLINGS')"
+                class="filter-btn shrink-0 bg-matte text-silver border border-hairline hover:border-crimson hover:text-crisp text-[11px] tracking-[0.16em] uppercase px-3.5 min-h-[42px]"
+              >
+                SADDLES &amp; SLINGS
+              </button>
+              <button
+                type="button"
+                data-filter="TOTES"
+                onclick="filterCategory('TOTES')"
+                class="filter-btn shrink-0 bg-matte text-silver border border-hairline hover:border-crimson hover:text-crisp text-[11px] tracking-[0.16em] uppercase px-3.5 min-h-[42px]"
+              >
+                TOTES
+              </button>
+              <button
+                type="button"
+                data-filter="SHOULDER & MINI"
+                onclick="filterCategory('SHOULDER & MINI')"
+                class="filter-btn shrink-0 bg-matte text-silver border border-hairline hover:border-crimson hover:text-crisp text-[11px] tracking-[0.16em] uppercase px-3.5 min-h-[42px]"
+              >
+                SHOULDER &amp; MINI
+              </button>
+              <button
+                type="button"
+                data-filter="HOBOS & CROSSBODY"
+                onclick="filterCategory('HOBOS & CROSSBODY')"
+                class="filter-btn shrink-0 bg-matte text-silver border border-hairline hover:border-crimson hover:text-crisp text-[11px] tracking-[0.16em] uppercase px-3.5 min-h-[42px]"
+              >
+                HOBOS &amp; CROSSBODY
+              </button>
+            </div>
+
+            <select
+              id="sort-select"
+              onchange="applySort(this.value)"
+              aria-label="Sort Bags"
+              class="bg-obsidian border border-hairline focus:border-crisp text-crisp text-sm sm:text-[11px] tracking-[0.14em] uppercase px-3.5 min-h-[42px] outline-none"
+            >
+              <option value="featured">SORT: DEFAULT ORDER</option>
+              <option value="price-asc">PRICE: LOW TO HIGH</option>
+              <option value="price-desc">PRICE: HIGH TO LOW</option>
+              <option value="name-asc">NAME: A TO Z</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="py-3.5 flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-silver border-b border-hairline">
+          <span id="product-count-label">SHOWING 10 OF 10 BAGS</span>
+          <button
+            type="button"
+            onclick="resetFilters()"
+            class="text-crimson hover:text-crisp underline underline-offset-4 font-medium"
+          >
+            RESET FILTERS
+          </button>
+        </div>
+
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 border-l border-t border-hairline mt-8"></div>
+
+        <div id="empty-state" class="hidden border border-hairline bg-obsidian p-12 text-center mt-8 space-y-4">
+          <p class="text-xs tracking-[0.18em] uppercase text-silver">NO BAGS MATCH THAT SEARCH OR FILTER</p>
+          <button
+            type="button"
+            onclick="resetFilters()"
+            class="bg-crimson text-crisp border border-crimson hover:bg-crimsonDark hover:border-crimsonDark text-xs tracking-[0.18em] uppercase px-6 py-3 font-medium"
+          >
+            SHOW ALL 10 BAGS
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Ordering & Notes Section -->
+    <section id="notes" class="w-full bg-obsidian border-b border-crimson">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="border border-hairline bg-matte p-6 space-y-2">
+          <div class="text-[10px] tracking-[0.2em] uppercase text-crimson font-medium">01 / COLORWAYS</div>
+          <h3 class="text-sm font-medium tracking-[0.14em] uppercase text-crisp">MULTIPLE FINISHES PER STYLE</h3>
+          <p class="text-xs text-silver leading-relaxed">
+            Open <strong class="text-crisp font-normal">DETAILS</strong> on any bag to pick from the listed colorways before adding to your bag.
+          </p>
+        </div>
+        <div class="border border-hairline bg-matte p-6 space-y-2">
+          <div class="text-[10px] tracking-[0.2em] uppercase text-crimson font-medium">02 / PRICING</div>
+          <h3 class="text-sm font-medium tracking-[0.14em] uppercase text-crisp">PLACEHOLDER PESO AMOUNTS</h3>
+          <p class="text-xs text-silver leading-relaxed">
+            Prices in <span class="font-mono text-crisp">PRODUCTS</span> inside <span class="font-mono text-crisp">script.js</span> are placeholders until you plug in exact rates.
+          </p>
+        </div>
+        <div class="border border-hairline bg-matte p-6 space-y-2">
+          <div class="text-[10px] tracking-[0.2em] uppercase text-crimson font-medium">03 / INQUIRIES</div>
+          <h3 class="text-sm font-medium tracking-[0.14em] uppercase text-crisp">CONFIRM STOCK BEFORE PAYING</h3>
+          <p class="text-xs text-silver leading-relaxed">
+            Because stock moves across posts and colorways, confirm availability directly on the Facebook page once you pick your bag.
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="w-full bg-matte">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-12 grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+      <div class="md:col-span-6 space-y-4">
+        <div class="flex items-center gap-3.5">
+          <div id="footer-emblem"></div>
+          <div>
+            <div class="text-base font-semibold tracking-[0.16em] lowercase text-crisp">lux.co<sup class="text-crimson">&reg;</sup></div>
+            <div class="text-[10px] tracking-[0.2em] uppercase text-silver">10 BAG STYLES</div>
+          </div>
+        </div>
+        <p class="text-xs text-silver leading-relaxed max-w-md">
+          Catalog organized from the current Facebook bag listing. Update prices, photos, and ordering links as your stock changes.
+        </p>
+      </div>
+
+      <div class="md:col-span-6 space-y-3">
+        <div class="text-[11px] tracking-[0.18em] uppercase text-crimson font-medium">RESTOCK &amp; DROP UPDATES</div>
+        <form onsubmit="handleNewsletterSubmit(event)" class="flex">
+          <input
+            id="newsletter-email"
+            type="email"
+            inputmode="email"
+            autocomplete="email"
+            required
+            placeholder="ENTER EMAIL FOR UPDATES"
+            class="w-full bg-obsidian border border-hairline focus:border-crimson text-crisp placeholder-silver text-sm sm:text-xs tracking-[0.1em] uppercase px-3.5 min-h-[44px] outline-none"
+          />
+          <button
+            type="submit"
+            class="bg-crimson text-crisp border border-crimson hover:bg-crimsonDark hover:border-crimsonDark text-xs font-medium tracking-[0.18em] uppercase px-5 min-h-[44px] shrink-0"
+          >
+            NOTIFY ME
+          </button>
+        </form>
+        <p id="newsletter-feedback" class="text-[11px] tracking-[0.14em] uppercase text-crimson hidden"></p>
+      </div>
+    </div>
+
+    <div class="border-t border-hairline px-4 sm:px-8 py-5 pb-20 md:pb-5 max-w-[1440px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.18em] uppercase text-silver">
+      <span>&copy; <span id="year"></span> LUX.CO&reg;</span>
+      <span class="text-crimson font-medium">10 STYLES &bull; BAGS</span>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Bar -->
+  <nav aria-label="Mobile Quick Bar" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-matte border-t border-hairline safe-bottom grid grid-cols-3">
+    <a href="#catalog" onclick="filterCategory('ALL')" class="flex items-center justify-center min-h-[50px] border-r border-hairline text-[10px] tracking-[0.18em] uppercase text-crisp active:bg-obsidian touch-target">
+      ALL (10)
+    </a>
+    <button type="button" onclick="focusSearch()" class="flex items-center justify-center min-h-[50px] border-r border-hairline text-[10px] tracking-[0.18em] uppercase text-silver active:text-crisp active:bg-obsidian touch-target">
+      SEARCH
+    </button>
+    <button type="button" onclick="openCart()" class="flex items-center justify-center min-h-[50px] bg-crimson text-[10px] font-medium tracking-[0.18em] uppercase text-crisp active:bg-crimsonDark touch-target">
+      CART (<span id="mobile-bar-cart-count">0</span>)
+    </button>
+  </nav>
+
+  <!-- Mobile Bottom Sheet Overlay -->
+  <div id="mobile-overlay" class="fixed inset-0 z-50 hidden drawer-backdrop flex items-end justify-center md:hidden" role="dialog" aria-modal="true" aria-labelledby="mobile-overlay-title">
+    <div class="w-full bg-matte border-t border-crimson safe-bottom max-h-[88dvh] overflow-y-auto">
+      <div class="px-5 py-3.5 bg-obsidian border-b border-hairline flex items-center justify-between">
+        <span class="text-[10px] tracking-[0.22em] uppercase text-silver">LUX.CO&reg; &bull; QUICK INDEX</span>
+        <button
+          type="button"
+          onclick="dismissMobileOverlay()"
+          aria-label="Close mobile menu"
+          class="inline-flex items-center gap-1.5 text-silver hover:text-crisp active:text-crisp text-[10px] tracking-[0.2em] uppercase px-2.5 min-h-[40px] touch-target"
+        >
+          <span>CLOSE</span>
+          <span class="text-sm leading-none text-crimson">&times;</span>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <div class="flex items-center gap-3.5">
+          <div id="mobile-overlay-emblem"></div>
+          <div>
+            <h2 id="mobile-overlay-title" class="text-base font-medium tracking-[0.14em] uppercase text-crisp">
+              10 BAGS ON THE PAGE
+            </h2>
+            <p class="text-[11px] tracking-[0.12em] uppercase text-silver mt-0.5">
+              PICK A GROUP OR JUMP STRAIGHT IN
+            </p>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          onclick="dismissMobileOverlay(); filterCategory('ALL'); scrollToCatalog();"
+          class="w-full bg-crimson text-crisp border border-crimson active:bg-crimsonDark text-xs font-medium tracking-[0.2em] uppercase min-h-[48px] touch-target"
+        >
+          VIEW ALL 10 BAGS
+        </button>
+
+        <div class="grid grid-cols-2 border-l border-t border-hairline">
+          <button
+            type="button"
+            onclick="dismissMobileOverlay(); filterCategory('SADDLES & SLINGS'); scrollToCatalog();"
+            class="p-3.5 text-left border-r border-b border-hairline bg-obsidian active:bg-charcoal touch-target"
+          >
+            <div class="text-[9px] tracking-[0.18em] uppercase text-crimson">01</div>
+            <div class="text-[11px] font-medium tracking-[0.12em] uppercase text-crisp mt-0.5">SADDLES &amp; SLINGS</div>
+          </button>
+          <button
+            type="button"
+            onclick="dismissMobileOverlay(); filterCategory('TOTES'); scrollToCatalog();"
+            class="p-3.5 text-left border-r border-b border-hairline bg-obsidian active:bg-charcoal touch-target"
+          >
+            <div class="text-[9px] tracking-[0.18em] uppercase text-crimson">02</div>
+            <div class="text-[11px] font-medium tracking-[0.12em] uppercase text-crisp mt-0.5">TOTES</div>
+          </button>
+          <button
+            type="button"
+            onclick="dismissMobileOverlay(); filterCategory('SHOULDER & MINI'); scrollToCatalog();"
+            class="p-3.5 text-left border-r border-b border-hairline bg-obsidian active:bg-charcoal touch-target"
+          >
+            <div class="text-[9px] tracking-[0.18em] uppercase text-crimson">03</div>
+            <div class="text-[11px] font-medium tracking-[0.12em] uppercase text-crisp mt-0.5">SHOULDER &amp; MINI</div>
+          </button>
+          <button
+            type="button"
+            onclick="dismissMobileOverlay(); filterCategory('HOBOS & CROSSBODY'); scrollToCatalog();"
+            class="p-3.5 text-left border-r border-b border-hairline bg-obsidian active:bg-charcoal touch-target"
+          >
+            <div class="text-[9px] tracking-[0.18em] uppercase text-crimson">04</div>
+            <div class="text-[11px] font-medium tracking-[0.12em] uppercase text-crisp mt-0.5">HOBOS &amp; CROSSBODY</div>
+          </button>
+        </div>
+
+        <button
+          type="button"
+          onclick="dismissMobileOverlay(); focusSearch();"
+          class="w-full bg-obsidian text-crisp border border-hairline active:border-crimson text-[11px] tracking-[0.18em] uppercase min-h-[44px] touch-target"
+        >
+          SEARCH BY BAG OR COLOR
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick-View / Colorway Modal -->
+  <div id="quick-view-modal" class="fixed inset-0 z-50 hidden drawer-backdrop flex items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="qv-title">
+    <div class="w-full max-w-3xl bg-matte border-t sm:border border-crimson max-h-[92dvh] overflow-y-auto safe-bottom">
+      <div class="sticky top-0 z-10 flex items-center justify-between px-4 sm:px-6 py-3.5 border-b border-crimson bg-obsidian">
+        <span id="qv-sku" class="text-[11px] tracking-[0.2em] uppercase text-crimson font-medium">SKU</span>
+        <button
+          type="button"
+          onclick="closeQuickView()"
+          aria-label="Close details"
+          class="inline-flex items-center gap-1.5 text-silver hover:text-crisp text-[11px] tracking-[0.2em] uppercase px-2.5 min-h-[38px]"
+        >
+          <span>CLOSE</span>
+          <span class="text-sm leading-none text-crimson">&times;</span>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2">
+        <div id="qv-image-box" class="p-6 bg-obsidian border-b md:border-b-0 md:border-r border-hairline flex items-center justify-center min-h-[260px]"></div>
+
+        <div class="p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <div class="space-y-3">
+            <div id="qv-category" class="text-[11px] tracking-[0.18em] uppercase text-silver">CATEGORY</div>
+            <h3 id="qv-title" class="text-xl sm:text-2xl font-normal tracking-[-0.01em] uppercase text-crisp">TITLE</h3>
+            <div id="qv-price" class="text-lg font-medium tracking-[0.06em] text-crisp">&#8369;0.00</div>
+            <p id="qv-description" class="text-xs sm:text-sm text-silver font-light leading-relaxed pt-1"></p>
+          </div>
+
+          <div class="space-y-5">
+            <div>
+              <div class="text-[11px] tracking-[0.18em] uppercase text-silver mb-2.5">SELECT COLORWAY</div>
+              <div id="qv-colors" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <button
+              id="qv-add-btn"
+              type="button"
+              class="w-full bg-crimson text-crisp border border-crimson hover:bg-crimsonDark hover:border-crimsonDark text-xs font-medium tracking-[0.2em] uppercase py-4"
+            >
+              ADD SELECTED COLORWAY TO BAG
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Bag Drawer -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 hidden drawer-backdrop flex justify-end" role="dialog" aria-modal="true" aria-label="Shopping Bag">
+    <div id="cart-drawer-panel" class="w-full sm:max-w-md bg-matte sm:border-l border-crimson h-[100dvh] flex flex-col justify-between">
+
+      <div class="px-4 sm:px-6 py-4 sm:py-5 border-b border-crimson flex items-center justify-between bg-obsidian safe-top">
+        <div>
+          <h2 class="text-sm font-medium tracking-[0.2em] uppercase text-crisp">YOUR BAG</h2>
+          <p id="cart-drawer-subtitle" class="text-[11px] tracking-[0.16em] uppercase text-crimson font-medium mt-0.5">0 BAGS SELECTED</p>
+        </div>
+        <button
+          type="button"
+          onclick="closeCart()"
+          aria-label="Close bag"
+          class="inline-flex items-center gap-1.5 text-silver hover:text-crisp text-[11px] tracking-[0.2em] uppercase px-2.5 min-h-[42px]"
+        >
+          <span>CLOSE</span>
+          <span class="text-sm leading-none text-crimson">&times;</span>
+        </button>
+      </div>
+
+      <div id="cart-items-container" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4"></div>
+
+      <div class="p-4 sm:p-6 border-t border-hairline bg-obsidian space-y-4 safe-bottom">
+        <div class="flex items-center justify-between text-xs tracking-[0.16em] uppercase text-silver">
+          <span>DELIVERY</span>
+          <span class="text-crisp">CONFIRMED AT CHECKOUT</span>
+        </div>
+        <div class="flex items-center justify-between text-sm tracking-[0.16em] uppercase text-crisp font-medium pt-2 border-t border-hairline">
+          <span>SUBTOTAL</span>
+          <span id="cart-subtotal">&#8369;0.00</span>
+        </div>
+
+        <button
+          id="checkout-btn"
+          type="button"
+          onclick="checkoutOrder()"
+          class="w-full bg-crimson text-crisp border border-crimson hover:bg-crimsonDark hover:border-crimsonDark disabled:opacity-40 text-xs font-medium tracking-[0.2em] uppercase py-4"
+        >
+          RESERVE LIST
+        </button>
+
+        <p id="checkout-confirmation" class="hidden border border-crimson bg-matte p-3.5 text-[11px] tracking-[0.14em] uppercase text-crisp leading-relaxed"></p>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
